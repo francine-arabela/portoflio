@@ -32,9 +32,9 @@ export const metadata: Metadata = {
 const TITLE = "SafeGuard";
 const IMG = "/framer/safeguard";
 
-/* Framer's "View Prototype" button has no link yet. Put the prototype URL here
-   to make it clickable. */
-const PROTOTYPE_HREF = "";
+/* The SafeGuard prototype in Figma, opened by the "View Prototype" button. */
+const PROTOTYPE_HREF =
+  "https://www.figma.com/proto/0XNuNqiGutjRQHFtazjTqr/Prototype?page-id=798%3A2299&node-id=798-2762&scaling=scale-down&content-scaling=fixed&starting-point-node-id=798%3A2762&show-proto-sidebar=1&t=3FP0aoLvHpQeGtpo-1";
 
 const sections = [
   { id: "project-overview", label: "Overview" },
@@ -172,7 +172,7 @@ export default function SafeGuardCaseStudy() {
             alt="SafeGuard screens: dashboard, recovery assistant, scam inspector and language picker"
             className="aspect-[878/465] w-full object-cover"
           />
-          <HeroButton href={PROTOTYPE_HREF || undefined} color="#1d4a0b">
+          <HeroButton href={PROTOTYPE_HREF} color="#1d4a0b">
             View Prototype
           </HeroButton>
         </div>
