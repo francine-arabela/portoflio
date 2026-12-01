@@ -1,476 +1,452 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Header from "@/components/Header";
-import SiteFooter from "@/components/SiteFooter";
-import CaseStudySidebar from "@/components/case-study/CaseStudySidebar";
-import SheridanPortalMockup from "@/components/case-study/SheridanPortalMockup";
+import PageFrame from "@/components/PageFrame";
+import {
+  Body,
+  CaseStudyLayout,
+  Heading,
+  HeroButton,
+  Kicker,
+  LessonCard,
+  MetaGrid,
+  Section,
+  StatCard,
+  StatePill,
+  Strong,
+} from "@/components/case-study/blocks";
+import { AccordionItem, AutoplayVideo, ExpandableImage } from "@/components/case-study/interactive";
 
 export const metadata: Metadata = {
-  title: "Improving Sheridan's student chatbot — Francine Arabela Paguio",
+  title: "Improving Sheridan’s student chatbot | Francine Paguio",
   description:
-    "Case study: improving Sheridan's student chatbot during its transition to ServiceNow.",
+    "Case study: improving Sheridan’s student chatbot during its transition to ServiceNow, so answers are clearer, more accurate and easier to find.",
 };
 
-const PAGE_TITLE = "Improving Sheridan's student chatbot";
+/* Case study 1 from francine.design (/casestudy-1). */
 
-function Section({ id, kicker, children }: { id: string; kicker: string; children: ReactNode }) {
-  return (
-    <section id={id} className="scroll-mt-24 py-14 first:pt-0">
-      <p className="font-mono text-xs tracking-[0.2em] text-accent">{kicker}</p>
-      <div className="mt-4 space-y-4">{children}</div>
-    </section>
-  );
+const TITLE = "Improving Sheridan’s student chatbot";
+const IMG = "/framer/chatbot";
+
+const sections = [
+  { id: "project-overview", label: "Overview" },
+  { id: "problem-space", label: "Problem" },
+  { id: "main-problem-areas", label: "Main Insights" },
+  { id: "key-improvements", label: "Key Improvements" },
+  { id: "process", label: "Process" },
+  { id: "lessons-learned", label: "Lessons Learned" },
+  { id: "next-steps", label: "Next Steps" },
+];
+
+const insights: { title: string; quote: ReactNode; citation?: string; italic?: boolean }[] = [
+  {
+    title: "Information gaps in topic coverage causing important prompts being left unanswered.",
+    quote: (
+      <>
+        <em>&quot;I lost my semester fees through an online scam, and I need financial aid”</em> (left unanswered).
+      </>
+    ),
+    citation: "Student query log",
+  },
+  {
+    title: "Some existing topics overlapped, competing for the same questions.",
+    quote: (
+      <em>
+        Mental health support topics were combined as one answer even though international, domestic and general
+        counselling were separate resources.
+      </em>
+    ),
+  },
+  {
+    title: "Some topics weren't being triggered properly by student phrasing.",
+    quote: <em>Many students were asking for graduation letters but phrased it as a completion letter and were left unanswered.</em>,
+    citation: "Student query logs",
+  },
+  {
+    title: "There is no fallback message or response for time sensitive related topics.",
+    quote: (
+      <>
+        <em>“I never got my class schedule and no emails, no communication at all”</em> (left unanswered).
+      </>
+    ),
+    citation: "Student query log",
+  },
+  {
+    title:
+      "There is a general misunderstanding among students regarding the chatbot’s functionality which can lead to more frustration.",
+    quote: <em>Current chatbot provided no context on how to prompt.</em>,
+  },
+];
+
+const newTopics = [
+  "Obtaining Log In Details",
+  "Leave of Absence",
+  "Emergency Fund",
+  "How do I receive my scholarship",
+  "Receiving Diploma",
+  "Failed Course",
+  "Application Assistance",
+  "Student Advisement",
+];
+
+const learning = [
+  {
+    title: "Competitive Analysis",
+    body: "We went through chatbots across various industries (including school platforms) to understand common patterns and potential pain points.",
+    insight: "Helped us understand real time chatbot interactions and gave us a benchmark before designing.",
+  },
+  {
+    title: "Google Certificate",
+    body: "Gained a foundational understanding of industry standard chatbot principles things like persona, tone, error handling, and conversational flow structure.",
+    insight: "This gave our team a shared vocabulary and framework to design from.",
+  },
+  {
+    title: "ServiceNow for chatbots",
+    body: "During the time, the chatbot was transitioning to a new software. Our team learned about specific technicalities of the virtual agent on the platform.",
+    insight: "Helped us connect the design principles we'd learned to what was actually possible to build on the platform.",
+  },
+];
+
+const testingFactors = [
+  "Prompting with informal language and with different student phrasing",
+  "Accuracy of responses to common and high traffic student questions",
+  "Tone and clarity of messages",
+  "How well student intents were detected and routed",
+];
+
+const flowInsights = [
+  {
+    title: "Tedious Sign-in Form",
+    issue: "Many students found the mandatory sign-in form tedious because it had too many input fields (based on a survey).",
+  },
+  {
+    title: "Students Abandoning The Chat",
+    issue:
+      "By reviewing past student queries and conducting general chatbot testing, we found that many students abandoned the conversation when the chatbot failed to fully answer their question due to misinterpreting the query, activating the wrong topic, or having no relevant topic at all.",
+  },
+  {
+    title: "Tedious Feedback Form",
+    issue:
+      "Like the sign-in form, the feedback form had too many required fields, causing many users to abandon it before submitting useful feedback.",
+  },
+];
+
+const kpis = [
+  { title: "Chatbot resolution rate", body: "How often the chatbot answers questions without needing a live agent" },
+  { title: "Conversation drop-off rate", body: "Where students leave the conversation" },
+  { title: "Conversation completion rate", body: "Whether students reach the end of a chat flow" },
+  { title: "Topic usage", body: "Which topics students use most and least" },
+];
+
+function SubHeading({ children }: { children: ReactNode }) {
+  return <h3 className="font-dm-sans text-[19px] font-medium leading-[1.2] text-[#626262]">{children}</h3>;
 }
 
-function ProblemCard({ number, title, quote, citation }: { number: string; title: string; quote: string; citation?: string }) {
-  return (
-    <div className="rounded-md bg-card-bg p-5">
-      <p className="font-mono text-xs text-ink-faint">{number}</p>
-      <p className="mt-2 text-sm font-medium leading-snug text-ink">{title}</p>
-      <blockquote className="mt-3 border-l-2 border-accent/40 pl-3 text-xs italic leading-relaxed text-ink-soft">
-        “{quote}”
-      </blockquote>
-      {citation && <p className="mt-2 font-mono text-[10px] uppercase tracking-wide text-ink-faint">— {citation}</p>}
-    </div>
-  );
-}
-
-function BeforeAfter({
-  beforeLabel = "Before",
-  afterLabel = "After",
+function BeforeAfterPair({
   before,
   after,
+  width,
 }: {
-  beforeLabel?: string;
-  afterLabel?: string;
-  before: ReactNode;
-  after: ReactNode;
+  before: { text: ReactNode; src: string; alt: string };
+  after: { text: ReactNode; src: string; alt: string };
+  width: string;
 }) {
-  return (
-    <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
-      <div>
-        <span className="rounded-full bg-black/5 px-3 py-1 font-mono text-[10px] text-ink-soft">{beforeLabel}</span>
-        <div className="mt-3 overflow-hidden rounded-md border border-black/10 bg-card-bg">{before}</div>
-      </div>
-      <div>
-        <span className="rounded-full bg-black/5 px-3 py-1 font-mono text-[10px] text-ink-soft">{afterLabel}</span>
-        <div className="mt-3 overflow-hidden rounded-md border border-black/10 bg-card-bg">{after}</div>
-      </div>
-    </div>
-  );
-}
-
-function TopicChip({ children }: { children: ReactNode }) {
-  return (
-    <div className="relative rounded-sm bg-sticky-blue px-3 py-4 text-[11px] leading-snug text-ink-soft shadow-sm">
-      {children}
-      <span className="absolute bottom-1 right-1.5 h-0 w-0 border-b-[9px] border-l-[9px] border-b-transparent border-l-[#8fb3d9]" />
-    </div>
-  );
-}
-
-function ProcessCard({ title, body, insight }: { title: string; body: string; insight: string }) {
-  return (
-    <div className="rounded-md bg-card-bg p-5">
-      <p className="text-sm font-medium text-ink">{title}</p>
-      <p className="mt-2 text-xs leading-relaxed text-ink-soft">{body}</p>
-      <p className="mt-3 text-xs leading-relaxed text-ink">
-        <span className="font-medium">Insight:</span> {insight}
+  const column = (side: typeof before, label: string, isAfter: boolean) => (
+    <div className={`w-full ${width}`}>
+      <StatePill state={label} after={isAfter} />
+      <p className="mt-[24px] font-dm-sans text-[16px] leading-[1.3] tracking-[-0.2px] text-[#626262] min-[810px]:min-h-[83px]">
+        {side.text}
       </p>
+      <div className="mt-[24px] flex h-[360px] items-center justify-center overflow-hidden rounded-[12px] border border-[#dcdcdc] bg-white min-[810px]:mt-[45px]">
+        <img src={side.src} alt={side.alt} className="h-full w-full object-contain" />
+      </div>
     </div>
   );
-}
-
-function TestingCard({ children }: { children: ReactNode }) {
   return (
-    <div className="flex items-center justify-center rounded-md bg-card-bg p-6 text-center text-xs leading-relaxed text-ink-soft">
-      {children}
+    <div className="mt-[32px] flex flex-col gap-[56px] min-[810px]:flex-row min-[810px]:justify-between min-[810px]:gap-[40px]">
+      {column(before, "Before", false)}
+      {column(after, "After", true)}
     </div>
   );
 }
-
-const dropoffColumns: { heading: string; rows: { text: string; flagged?: boolean }[] }[] = [
-  {
-    heading: "Greeting",
-    rows: [
-      { text: "Sign-in prompt", flagged: true },
-      { text: "Chatbot introduces itself" },
-      { text: "Asks how it can help" },
-    ],
-  },
-  {
-    heading: "Conversation",
-    rows: [
-      { text: "Student describes issue" },
-      { text: "Chatbot matches intent", flagged: true },
-      { text: "Chatbot asks clarifying question", flagged: true },
-    ],
-  },
-  {
-    heading: "Understanding",
-    rows: [
-      { text: "Chatbot confirms request" },
-      { text: "Provides relevant article" },
-    ],
-  },
-  {
-    heading: "Ending",
-    rows: [
-      { text: "Chatbot gives incorrect answer", flagged: true },
-      { text: "Asks for feedback" },
-    ],
-  },
-];
-
-const dropoffDetails = [
-  {
-    label: "Greeting",
-    detail:
-      "Some students dropped off right after the sign-in prompt, before ever reaching the chatbot's first message.",
-  },
-  {
-    label: "Conversation",
-    detail:
-      "The biggest drop-off happened when the chatbot misread intent and asked an unnecessary clarifying question.",
-  },
-  {
-    label: "Ending",
-    detail:
-      "Students who received an incorrect answer left the conversation immediately, without asking a follow-up question.",
-  },
-];
 
 export default function SheridanChatbotCaseStudy() {
   return (
-    <>
-      <Header />
-
-      <main className="mx-auto max-w-6xl px-6 pb-20 pt-12 sm:pt-16">
-        <h1 className="font-display text-3xl leading-snug text-ink sm:hidden">{PAGE_TITLE}</h1>
-
-        <div className="flex flex-col gap-12 sm:flex-row sm:gap-16">
-          <CaseStudySidebar title={PAGE_TITLE} />
-
-          <div className="min-w-0 flex-1">
-            <SheridanPortalMockup />
-
-            <dl className="mt-8 grid grid-cols-2 gap-6 border-b border-black/10 pb-10 text-sm sm:grid-cols-4">
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-wide text-ink-faint">Role</dt>
-                <dd className="mt-2 space-y-1 text-ink-soft">
-                  <p>UX Researcher</p>
-                  <p>Content Designer</p>
-                  <p>Platform Associate</p>
-                </dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-wide text-ink-faint">Duration</dt>
-                <dd className="mt-2 text-ink-soft">4 months</dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-wide text-ink-faint">Tools</dt>
-                <dd className="mt-2 space-y-1 text-ink-soft">
-                  <p>Figma</p>
-                  <p>ServiceNow</p>
-                </dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-wide text-ink-faint">Team</dt>
-                <dd className="mt-2 space-y-1 text-ink-soft">
-                  <p>Me!</p>
-                  <p>Farwa Babar</p>
-                  <p>Christopher Bourne</p>
-                </dd>
-              </div>
-            </dl>
-
-            <Section id="problem-overview" kicker="PROBLEM OVERVIEW">
-              <h2 className="font-display text-2xl text-ink">Chatbot Improvement</h2>
-              <p className="text-sm leading-relaxed text-ink-soft">
-                Every semester, thousands of students rely on the student chatbot for important school
-                information. We focused on making answers clearer, more accurate, and easier to find.
-              </p>
-            </Section>
-
-            <Section id="problem-space" kicker="PROBLEM SPACE">
-              <h2 className="font-display text-2xl text-ink">Questions Were Left Unanswered</h2>
-              <p className="text-sm leading-relaxed text-ink-soft">
-                By reviewing past student logs and ratings, we identified three core areas for improvement,
-                based on common issues students frequently encountered, like poorly answered high-traffic
-                questions.
-              </p>
-
-              <div className="mt-6 max-w-sm space-y-2 rounded-md bg-card-bg p-5">
-                <div className="ml-auto w-fit rounded-md rounded-br-none bg-[#0b2a52] px-3 py-2 text-xs text-white">
-                  When is convocation?
-                </div>
-                <div className="w-fit rounded-md rounded-tl-none bg-white px-3 py-2 text-xs text-ink-soft shadow-sm">
-                  Sorry, I am unable to answer this right now.
-                </div>
-              </div>
-              <p className="text-xs text-ink-faint">
-                Students failed to receive an answer from the previous ServiceNow chatbot iteration.
-              </p>
-            </Section>
-
-            <Section id="main-problem-areas" kicker="MAIN PROBLEM AREAS">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <ProblemCard
-                  number="01"
-                  title="Information gaps in topic coverage left important content unanswered."
-                  quote="Some of my questions have gone through an entire semester and haven't been answered yet."
-                  citation="Student survey"
-                />
-                <ProblemCard
-                  number="02"
-                  title="Some existing topics were overloaded, trying to handle too many different questions."
-                  quote="Multiple health-related topics were combined, even though each one needed a more personalized response."
-                />
-                <ProblemCard
-                  number="03"
-                  title="Some topics weren't triggering properly for the way students actually phrase things."
-                  quote="Many students were asking for help but phrased it like a complaint, so it went unanswered."
-                />
-                <ProblemCard
-                  number="04"
-                  title="There weren't consistent messaging patterns across topics."
-                  quote="I never got a notification or reply — my comment sat unanswered for weeks."
-                  citation="Student survey"
-                />
-              </div>
-              <div className="mx-auto mt-4 sm:w-1/2 sm:pr-2">
-                <ProblemCard
-                  number="05"
-                  title="There was a gap in escalation handling, with counselors overriding the chatbot, leading to a lack of trust in the system."
-                  quote="Escalated cases were left sitting for months at a time."
-                />
-              </div>
-            </Section>
-
-            <Section id="key-improvements" kicker="KEY IMPROVEMENTS">
-              <h3 className="font-display text-xl text-ink">Greeting Message</h3>
-              <p className="text-sm leading-relaxed text-ink-soft">
-                <span className="font-medium text-ink">Before:</span> The sign-in form was a pain point for
-                students because it was tedious, and they didn&apos;t see the value it added.
-              </p>
-              <p className="text-sm leading-relaxed text-ink-soft">
-                <span className="font-medium text-ink">After:</span> We replaced it with a single sign-on
-                (SSO) flow and moved a linked chatbot guide to onboard students instead.
-              </p>
-              <BeforeAfter
-                before={
-                  <div className="p-3">
-                    <div className="rounded-t-sm bg-[#0b2a52] px-3 py-2 text-center text-[10px] font-medium text-white">
-                      Welcome Back
-                    </div>
-                    <div className="space-y-2 bg-white p-3">
-                      <div className="h-2 w-1/3 rounded bg-black/10" />
-                      <div className="h-6 rounded border border-black/10" />
-                      <div className="h-2 w-1/4 rounded bg-black/10" />
-                      <div className="h-6 rounded border border-black/10" />
-                      <div className="ml-auto h-5 w-16 rounded-full bg-[#0b2a52]" />
-                    </div>
-                  </div>
-                }
-                after={
-                  <div className="space-y-2 bg-white p-3">
-                    <div className="w-fit rounded-md rounded-tl-none bg-[#f2f5fa] px-3 py-2 text-[10px] text-ink-soft">
-                      Hi! I&apos;m the Sheridan chatbot. How can I help you today?
-                    </div>
-                    <div className="ml-auto w-fit rounded-full bg-[#e6007e]/10 px-3 py-1 text-[10px] font-medium text-[#0b2a52]">
-                      Get Started
-                    </div>
-                  </div>
-                }
-              />
-
-              <h3 className="mt-10 font-display text-xl text-ink">Conversation Matching</h3>
-              <p className="text-sm leading-relaxed text-ink-soft">
-                Added more diverse phrasing (synonyms) based on real student queries. This triggered more
-                relevant conversation topics based on how students actually phrase their questions.
-              </p>
-
-              <h3 className="mt-10 font-display text-xl text-ink">Ending Message</h3>
-              <p className="text-sm leading-relaxed text-ink-soft">
-                <span className="font-medium text-ink">Before:</span> A mandatory rating and feedback prompt
-                discouraged students from finishing the conversation.
-              </p>
-              <p className="text-sm leading-relaxed text-ink-soft">
-                <span className="font-medium text-ink">After:</span> The ending message is now optional and
-                personalized for students, staff, and faculty.
-              </p>
-              <BeforeAfter
-                before={
-                  <div className="space-y-2 bg-white p-3">
-                    <div className="w-fit rounded-md rounded-tl-none bg-[#f2f5fa] px-3 py-2 text-[10px] text-ink-soft">
-                      Please rate this conversation before you go.
-                    </div>
-                    <div className="flex gap-1 text-sm">★★★★★</div>
-                    <div className="h-10 rounded border border-black/10" />
-                    <div className="ml-auto h-5 w-20 rounded-full bg-[#0b2a52]" />
-                  </div>
-                }
-                after={
-                  <div className="space-y-2 bg-white p-3">
-                    <div className="w-fit rounded-md rounded-tl-none bg-[#f2f5fa] px-3 py-2 text-[10px] text-ink-soft">
-                      Glad I could help! Want to rate this chat?
-                    </div>
-                    <div className="flex gap-2">
-                      <span className="rounded-full bg-[#e6007e]/10 px-3 py-1 text-[10px] font-medium text-[#0b2a52]">
-                        Sure
-                      </span>
-                      <span className="rounded-full bg-black/5 px-3 py-1 text-[10px] text-ink-soft">
-                        No thanks
-                      </span>
-                    </div>
-                  </div>
-                }
-              />
-
-              <h3 className="mt-10 font-display text-xl text-ink">Added New Conversation Topics (Intents)</h3>
-              <p className="text-sm leading-relaxed text-ink-soft">
-                We identified 8 topics that needed to be added to the chatbot, based on high-traffic
-                conversations that didn&apos;t have an answer.
-              </p>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <TopicChip>Verifying Log-in Details</TopicChip>
-                <TopicChip>Learning Materials</TopicChip>
-                <TopicChip>Response Time</TopicChip>
-                <TopicChip>How to Actively Seek Help</TopicChip>
-                <TopicChip>Providing Diploma</TopicChip>
-                <TopicChip>Failed Course</TopicChip>
-                <TopicChip>Application Assistance</TopicChip>
-                <TopicChip>Student Advisement</TopicChip>
-              </div>
-            </Section>
-
-            <Section id="our-process" kicker="OUR PROCESS">
-              <h3 className="font-display text-xl text-ink">Learning About Conversational Design</h3>
-              <p className="text-sm leading-relaxed text-ink-soft">
-                This was my first time working on a chatbot, so I wanted to understand the space and
-                existing industry standards before jumping into design.
-              </p>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <ProcessCard
-                  title="Competitor Analysis"
-                  body="We looked through similar student-facing chatbots to see what tone and structure they used."
-                  insight="Bolded, structured responses were easier for students to skim."
-                />
-                <ProcessCard
-                  title="Response Design"
-                  body="We reviewed which message structures felt most helpful and least robotic."
-                  insight="Short, direct answers with a follow-up option performed best."
-                />
-                <ProcessCard
-                  title="Best Practices for Chatbots"
-                  body="Research into general chatbot UX gave us a shared vocabulary for our reviews."
-                  insight="Consistent tone builds trust faster than a longer, more detailed answer."
-                />
-              </div>
-
-              <h3 className="mt-10 font-display text-xl text-ink">Chatbot Testing</h3>
-              <p className="text-sm leading-relaxed text-ink-soft">
-                We focused our chatbot testing on conversation flow by walking through real student queries
-                from chatbot logs, tickets, and high-traffic topics. We tested based on:
-              </p>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <TestingCard>Prompting with different language and different student phrasing</TestingCard>
-                <TestingCard>Accuracy of responses to common and high-traffic student questions</TestingCard>
-                <TestingCard>Tone and clarity of messages</TestingCard>
-                <TestingCard>How well student intent was detected and routed</TestingCard>
-              </div>
-
-              <h3 className="mt-10 font-display text-xl text-ink">Identifying Drop-off Points</h3>
-              <p className="text-sm leading-relaxed text-ink-soft">
-                Using real student query logs, we identified the main stages of the chatbot&apos;s user
-                flow. One of the most common drop-off points was when the chatbot provided an incorrect
-                answer, which caused students to exit the chat before finding a resolution.
-              </p>
-
-              <div className="grid grid-cols-2 gap-3 overflow-x-auto sm:grid-cols-4">
-                {dropoffColumns.map((col) => (
-                  <div key={col.heading}>
-                    <p className="border-b border-black/10 pb-2 font-mono text-[10px] uppercase tracking-wide text-ink">
-                      {col.heading}
-                    </p>
-                    <ul className="mt-2 space-y-2">
-                      {col.rows.map((row) => (
-                        <li
-                          key={row.text}
-                          className={`rounded px-2 py-1.5 text-[10px] leading-snug ${
-                            row.flagged ? "bg-red-50 text-red-700" : "text-ink-soft"
-                          }`}
-                        >
-                          {row.text}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-6 divide-y divide-black/10 border-y border-black/10">
-                {dropoffDetails.map((item) => (
-                  <details key={item.label} className="group py-3">
-                    <summary className="flex cursor-pointer list-none items-center justify-between text-sm text-ink">
-                      {item.label}
-                      <span className="text-ink-faint transition-transform group-open:rotate-180">⌄</span>
-                    </summary>
-                    <p className="mt-2 text-xs leading-relaxed text-ink-soft">{item.detail}</p>
-                  </details>
-                ))}
-              </div>
-            </Section>
-
-            <Section id="lessons-learned" kicker="LESSONS LEARNED">
-              <ol className="space-y-4">
-                <li className="flex gap-4 rounded-md bg-card-bg p-4">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sticky-blue text-xs font-medium text-ink">
-                    1
-                  </span>
-                  <p className="text-sm leading-relaxed text-ink-soft">
-                    <span className="font-medium text-ink">Conversational design:</span> Learned how to
-                    write clearer, more concise chatbot messages that feel human and easy to follow.
-                  </p>
-                </li>
-                <li className="flex gap-4 rounded-md bg-card-bg p-4">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sticky-blue text-xs font-medium text-ink">
-                    2
-                  </span>
-                  <p className="text-sm leading-relaxed text-ink-soft">
-                    <span className="font-medium text-ink">Working with ServiceNow:</span> Learned how to
-                    navigate platform limitations, timelines, and cross-team workflows. Adjusted our goals
-                    based on what was realistically possible.
-                  </p>
-                </li>
-              </ol>
-            </Section>
-
-            <Section id="next-steps" kicker="NEXT STEPS">
-              <p className="text-sm leading-relaxed text-ink-soft">
-                To measure the impact of these improvements, we&apos;re looking at chatbot KPIs already
-                available within the platform&apos;s analytics, such as:
-              </p>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-md bg-card-bg p-5">
-                  <p className="text-sm font-medium text-ink">Chatbot resolution rate</p>
-                  <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-                    How often the chatbot answers questions without needing a live agent.
-                  </p>
-                </div>
-                <div className="rounded-md bg-card-bg p-5">
-                  <p className="text-sm font-medium text-ink">Conversation drop-off rate</p>
-                  <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-                    Where students leave before completing the conversation.
-                  </p>
-                </div>
-              </div>
-            </Section>
-          </div>
+    <PageFrame>
+      <CaseStudyLayout title={TITLE} sections={sections} theme={{ accent: "#003767", bubble: "#cce7ff" }}>
+        {/* Hero */}
+        <div className="relative aspect-[878/527] overflow-hidden rounded-[10px] border border-[#d9d9d9]">
+          <AutoplayVideo src={`${IMG}/hero.mp4`} />
+          <HeroButton href="https://sheridancollege.service-now.com/csm" color="#1f4469">
+            View Chatbot
+          </HeroButton>
         </div>
-      </main>
+        <MetaGrid
+          items={[
+            { label: "Role", values: ["UX Researcher", "Content Designer", "Platform Associate"] },
+            { label: "Duration", values: ["4 months"] },
+            { label: "Tools", values: ["Figma", "ServiceNow", "Comm100"] },
+            { label: "Team", values: ["Me!", "Farwa Babar", "Christopher Kovacs"] },
+          ]}
+        />
 
-      <SiteFooter />
-    </>
+        <Section id="project-overview" className="mt-[110px] min-[1200px]:mt-[118px]">
+          <Kicker>Overview</Kicker>
+          <Heading className="mt-[23px]">Chatbot Improvement for easier student information access</Heading>
+          <Body className="mt-[24px] max-w-[618px]">
+            Every semester, thousands of students rely on the student chatbot for important school information. We
+            focused on making answers clearer, more accurate, and easier to find for the upcoming school semester.
+          </Body>
+        </Section>
+
+        <Section id="problem-space" className="mt-[100px] min-[1200px]:mt-[182px]">
+          <Kicker>Problem</Kicker>
+          <Heading className="mt-[26px]">Student questions were left unanswered</Heading>
+          <Body className="mt-[24px] max-w-[668px]">
+            By reviewing past student logs and testing, my teammate and I identified 5 core areas for improvement, based
+            on common student frustrations and frequently unanswered high-traffic questions.
+          </Body>
+          <figure className="mx-auto mt-[40px] max-w-[584px] min-[1200px]:mt-[82px]">
+            <div className="rounded-[12px] border border-[#e6e6e6] bg-[#fffdfd] px-[8%] py-[21px]">
+              <img
+                src={`${IMG}/comm100-unanswered.png`}
+                alt="A student asks “Where can I see my grades?” and the old chatbot answers “Sorry, I am not sure what you meant by that.”"
+                className="w-full"
+              />
+            </div>
+            <figcaption className="mx-auto mt-[22px] max-w-[457px] font-dm-sans text-[15px] leading-[1.45] text-[#9c9c9c] min-[1200px]:text-[16.6px]">
+              Student fails to receive an answer from the previous comm100 chatbot interface.
+            </figcaption>
+          </figure>
+        </Section>
+
+        <Section id="main-problem-areas" className="mt-[100px] min-[1200px]:mt-[254px]">
+          <Heading>Main research insights: 5 key pain point themes</Heading>
+          <ol className="mt-[40px] grid grid-cols-1 gap-[30px] min-[810px]:grid-cols-2 min-[810px]:gap-x-[48px] min-[810px]:gap-y-[39px] min-[1200px]:mt-[56px]">
+            {insights.map((item, i) => (
+              <li
+                key={item.title}
+                className="rounded-[11px] border border-[#e3e3e3] bg-[#fbfbfb] px-[17px] pb-[16px] pt-[16px] min-[810px]:last:max-w-[384px]"
+              >
+                <div className="flex gap-[22px] font-dm-sans text-[14.8px] font-bold leading-[1.5] text-[#707070]">
+                  <span className="font-medium text-[#3b3b3b]">{String(i + 1).padStart(2, "0")}</span>
+                  <p className="max-w-[271px]">{item.title}</p>
+                </div>
+                <blockquote className="mt-[22px] border-l-[3px] border-(--cs-accent) pl-[24px] font-dm-sans text-[14.8px] leading-[1.5] tracking-[-0.02em] text-[#626262]">
+                  <p className="max-w-[304px]">{item.quote}</p>
+                  {item.citation ? (
+                    <footer className="mt-[10px] text-[11.15px] italic text-[#707070]">— {item.citation}</footer>
+                  ) : null}
+                </blockquote>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
+        <Section id="key-improvements" className="mt-[100px] min-[1200px]:mt-[180px]">
+          <Kicker center>Solution</Kicker>
+          <h3 className="mt-[49px] font-dm-sans text-[20px] font-medium leading-[1.2] text-[#626262]">Results</h3>
+          <div className="mt-[45px] grid grid-cols-1 gap-[20px] min-[810px]:grid-cols-2 min-[810px]:[&>:last-child]:col-span-2 min-[1200px]:grid-cols-3 min-[1200px]:gap-[30px] min-[1200px]:[&>:last-child]:col-span-1">
+            <StatCard figure="8">
+              <strong className="font-bold">New conversation topics</strong> launched covering previously unmet student
+              needs.
+            </StatCard>
+            <StatCard figure="40+">
+              <strong className="font-bold">Conversation topics improved</strong> with clearer, research-backed answers.
+            </StatCard>
+            <StatCard figure="150+">
+              <strong className="font-bold">Conversation topics tested and enhanced</strong> with concise, empathetic
+              language, hierarchy, and personalization.
+            </StatCard>
+          </div>
+
+          <div className="mt-[100px] min-[1200px]:mt-[180px]">
+            <SubHeading>Shortened sign-in process</SubHeading>
+            <BeforeAfterPair
+              width="min-[810px]:max-w-[339px]"
+              before={{
+                text: "Students had to fill in a sign-in form first. It was tedious, and they didn’t understand how their information would be used.",
+                src: `${IMG}/signin-before.png`,
+                alt: "The old chatbot sign-in form asking for name, student status, citizenship and email",
+              }}
+              after={{
+                text: "Single sign-on (SSO) replaced the manual form, and a linked chatbot guide I wrote and proposed shows students how to ask questions.",
+                src: `${IMG}/signin-after.png`,
+                alt: "The new chatbot welcome, with tips on keeping questions short and direct",
+              }}
+            />
+          </div>
+
+          <div className="mt-[100px] flex flex-col gap-[40px] min-[810px]:flex-row min-[810px]:justify-between min-[1200px]:mt-[180px] min-[1200px]:pr-[88px]">
+            <div className="min-[810px]:max-w-[386px]">
+              <SubHeading>Increasing conversation matches with student phrasing</SubHeading>
+              <Body className="mt-[30px] min-[1200px]:mt-[41px]">
+                Added more diverse phrasing (utterances) based on actual student quotes. This triggered more relevant
+                conversation topics based on how students actually phrase their queries.
+              </Body>
+            </div>
+            <img
+              src={`${IMG}/phrasing.png`}
+              alt="The chatbot answering “i need my completion letter” with the Level Completion Letters article"
+              className="w-full max-w-[352px] self-center rounded-[12px] border border-[#dcdcdc] min-[810px]:w-[45%] min-[810px]:self-start"
+            />
+          </div>
+
+          <div className="mt-[100px] min-[1200px]:mt-[180px]">
+            <SubHeading>Shortened ending message</SubHeading>
+            <BeforeAfterPair
+              width="min-[810px]:max-w-[389px]"
+              before={{
+                text: "Mandatory input fields stopped students from giving feedback.",
+                src: `${IMG}/ending-before.png`,
+                alt: "The old feedback form with a mandatory star rating and comments",
+              }}
+              after={{
+                text: "A shorter ending message, tailored for prospective students, enrolled students and staff. (The new feedback system wasn’t fully implemented.)",
+                src: `${IMG}/ending-after.png`,
+                alt: "The new, shorter ending message in the Ask Bruno chatbot",
+              }}
+            />
+          </div>
+
+          <div className="mx-auto mt-[100px] max-w-[627px] min-[1200px]:mt-[180px]">
+            <Heading as="h3" className="text-center">
+              Added Needed Conversation Topics
+            </Heading>
+            <Body className="mt-[30px] min-[1200px]:mt-[42px]">
+              My teamate and I identified <Strong>8 topics</Strong> that needed to be added to the chatbot based on
+              high-traffic conversations that didn&apos;t receive an answer.
+            </Body>
+          </div>
+          <ul className="mx-auto mt-[60px] grid max-w-[566px] grid-cols-2 gap-[10px] min-[810px]:grid-cols-4 min-[810px]:gap-x-[8px] min-[810px]:gap-y-[35px] min-[1200px]:mt-[110px]">
+            {newTopics.map((topic, i) => (
+              <li
+                key={topic}
+                className={`relative aspect-[135/140] bg-[#cfe6fd] px-[18%] pt-[17%] font-inter [clip-path:polygon(0_0,100%_0,100%_78%,78%_100%,0_100%)] text-[13.9px] font-semibold leading-[1.2] text-[#626262] ${
+                  i >= 4 ? "min-[810px]:translate-x-[6px]" : ""
+                }`}
+              >
+                {topic}
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-0 right-0 h-[22%] w-[22%] bg-[#0b6fd1] [clip-path:polygon(0_0,100%_0,0_100%)]"
+                />
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="process" className="mt-[100px] min-[1200px]:mt-[120px]">
+          <Kicker center>Process</Kicker>
+          <Heading className="mt-[60px] min-[1200px]:mt-[91px]">Learning about conversational design</Heading>
+          <Body className="mt-[30px] max-w-[667px] min-[1200px]:mt-[35px]">
+            This was my first time working with a chatbot, and I wanted to understand the space and existing industry
+            standards before starting our own process.
+          </Body>
+          <div className="mx-auto mt-[48px] grid max-w-[829px] grid-cols-1 justify-items-center gap-[24px] min-[810px]:grid-cols-3 min-[810px]:gap-[16px] min-[1200px]:mt-[75px] min-[1200px]:gap-[22px]">
+            {learning.map((card) => (
+              <div
+                key={card.title}
+                className="flex w-full max-w-[262px] flex-col justify-center rounded-[9px] border border-[#e3e3e3] bg-[#fafafa] px-[20px] py-[40px] font-dm-sans text-[12.76px] leading-[1.45] text-[#707070] min-[810px]:min-h-[287px]"
+              >
+                <p className="font-semibold">{card.title}</p>
+                <p className="mt-[20px]">{card.body}</p>
+                <p className="mt-[18px]">
+                  <strong className="font-semibold">Insight:</strong> {card.insight}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-[100px] min-[1200px]:mt-[237px]">
+            <Heading as="h3" className="font-normal! text-[#3b3b3b]!">
+              Chatbot testing with real student queries
+            </Heading>
+            <Body className="mt-[30px] max-w-[688px] min-[1200px]:mt-[36px]">
+              I focused our chatbot testing on conversation flow by looking through <Strong>real student queries</Strong>{" "}
+              from chatbot logs, especially those in trending and high-traffic topics. I tested based on these factors:
+            </Body>
+            <ul className="mx-auto mt-[48px] grid max-w-[536px] grid-cols-1 justify-items-center gap-[18px] min-[500px]:grid-cols-2 min-[1200px]:mt-[64px] min-[1200px]:gap-y-[30px]">
+              {testingFactors.map((factor) => (
+                <li
+                  key={factor}
+                  className="flex h-[181px] w-full max-w-[259px] items-center justify-center rounded-[12px] border border-[#e3e3e3] bg-[#fafafa] px-[30px] text-center font-dm-sans text-[17.6px] leading-[1.45] text-[#626262]"
+                >
+                  {factor}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-[100px] min-[1200px]:mt-[125px]">
+            <Heading as="h3" className="font-normal! text-[#3b3b3b]! min-[1200px]:text-[23.8px]!">
+              Identifying student conversation drop-off points
+            </Heading>
+            <Body className="mt-[30px] max-w-[707px] min-[1200px]:mt-[38px]">
+              Using real student query logs, I identified the main stages of the chatbot user flow. One of the most common
+              friction points was the chatbot providing <Strong>incorrect answers</Strong>, which caused students to exit
+              the chat before finding a resolution.
+            </Body>
+            <ExpandableImage
+              src={`${IMG}/dropoff-flow.png`}
+              alt="Chatbot user flow from greeting to ending, with the steps where students dropped off highlighted in red"
+              className="mt-[48px] overflow-hidden rounded-[8px] border border-[#e3e3e3] bg-[#f7f7f7] min-[1200px]:mt-[111px]"
+              imgClassName="object-contain"
+            />
+            <p className="mt-[40px] font-dm-sans text-[16.3px] leading-[1.5] tracking-[-0.02em] text-[#626262]">
+              User Flow Analysis Insights
+            </p>
+            <div className="mt-[30px] flex max-w-[793px] flex-col gap-[40px] min-[1200px]:mt-[50px] min-[1200px]:gap-[49px]">
+              {flowInsights.map((item) => (
+                <AccordionItem key={item.title} title={item.title}>
+                  <strong className="font-bold text-[#555]">Issue Found</strong>: {item.issue}
+                </AccordionItem>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        <Section id="lessons-learned" className="mt-[100px] min-[1200px]:mt-[150px]">
+          <Kicker center>Lessons Learned</Kicker>
+          <div className="mx-auto mt-[48px] flex max-w-[664px] flex-col gap-[40px] min-[1200px]:mt-[73px]">
+            <LessonCard number={1} title="Conversational design:">
+              It was my first time taking on a content-focused role, which helped me realize how important copy is within
+              service design. I was able to focus on writing accessible copy that actually made sense and helped people.
+            </LessonCard>
+            <LessonCard number={2} title="Working with stakeholders:">
+              As my first real-world work experience, my co-op was a huge learning curve in dealing with platform
+              limitations, tight timelines, and competing team priorities. When our initial plans weren&apos;t possible, it
+              was important for us adapt quickly and reprioritize scope so we could still hit the main goals for everyone
+              involved.
+            </LessonCard>
+            <LessonCard number={3} title="Designing for my own demographic:">
+              As a student myself, I could draw on firsthand experiences to identify pain points and inform design
+              decisions, while also being mindful to validate my assumptions with research and balance personal
+              perspective with fact.
+            </LessonCard>
+          </div>
+        </Section>
+
+        <Section id="next-steps" className="mt-[100px] min-[1200px]:mt-[180px]">
+          <Kicker center>Next Steps</Kicker>
+          <Body className="mx-auto mt-[48px] max-w-[615px] min-[1200px]:mt-[71px]">
+            I’d measure the impact of the improvements and adjust based on{" "}
+            <Strong>looking at several chatbot KPIs</Strong> that are already available in the platform’s analytics such
+            as:
+          </Body>
+          <ul className="mx-auto mt-[48px] grid max-w-[522px] grid-cols-1 justify-items-center gap-[24px] min-[500px]:grid-cols-2 min-[1200px]:mt-[110px] min-[1200px]:gap-x-[30px] min-[1200px]:gap-y-[56px]">
+            {kpis.map((kpi) => (
+              <li
+                key={kpi.title}
+                className="flex w-full max-w-[246px] flex-col justify-center rounded-[11px] border border-[#e3e3e3] bg-[#fafafa] px-[32px] py-[40px] min-[810px]:h-[261px]"
+              >
+                <p className="font-dm-sans text-[15px] font-bold leading-[1.5] tracking-[-0.02em] text-[#707070]">{kpi.title}</p>
+                <p className="mt-[8px] font-dm-sans text-[16px] leading-[1.5] tracking-[-0.02em] text-[#626262]">{kpi.body}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </CaseStudyLayout>
+    </PageFrame>
   );
 }

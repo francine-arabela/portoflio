@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Space_Mono, Inter as InterSans } from "next/font/google";
-import { dmMono, dmSans, feroniapi, helvetica, inter, mackinac, mackinacBook } from "./fonts";
+import { dmMono, dmSans, feroniapi, helvetica, inter, mackinac, mackinacBold, mackinacBook } from "./fonts";
 import CustomCursor from "@/components/CustomCursor";
 import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
@@ -36,6 +36,7 @@ const fontVariables = [
   helvetica,
   mackinacBook,
   mackinac,
+  mackinacBold,
   feroniapi,
   inter,
   dmSans,

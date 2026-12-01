@@ -54,6 +54,7 @@
   --font-helvetica: var(--font-helvetica), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mackinac-book: var(--font-mackinac-book), Georgia, serif;
   --font-mackinac: var(--font-mackinac), Georgia, serif;
+  --font-mackinac-bold: var(--font-mackinac-bold), Georgia, serif;
   --font-feroniapi: var(--font-feroniapi), Georgia, serif;
   --font-inter: var(--font-inter), Arial, sans-serif;
   --font-dm-sans: var(--font-dm-sans), Arial, sans-serif;

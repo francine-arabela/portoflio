@@ -27,6 +27,7 @@ export default function MainWorks() {
         </ProjectCard>
 
         <ProjectCard
+          href="/works/safeguard"
           className="py-[20px] min-[810px]:py-[31px]"
           title="Platform for Employment Scams"
           description="Real-time system designed to detect and recover from job scams. Through prevention and real-time mitigation to recovery."

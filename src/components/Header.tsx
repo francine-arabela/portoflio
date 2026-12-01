@@ -1,13 +1,14 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+
 import Link from "next/link";
 import { useState } from "react";
 
 const navLinks = [
-  { label: "Works", href: "/#works" },
-  { label: "About", href: "/#about" },
-  { label: "Playground", href: "/#playground" },
+  { label: "Works", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Playground", href: "/playground" },
 ];
 
 const RESUME_HREF =
@@ -22,19 +23,22 @@ export default function Header() {
     <header className="relative z-40 bg-white">
       {/* Desktop and tablet */}
       <div className="mx-auto hidden h-[133px] w-full max-w-[643px] -translate-x-[9px] items-center min-[810px]:flex min-[1200px]:max-w-[1019px]">
-        <Link href="/" className="block shrink-0" aria-label="Francine Paguio, home">
-          <img src="/framer/logo.svg" alt="" width={36} height={56} className="h-[56px] w-[36px]" />
+        <Link
+          href="/"
+          className="-ml-[17px] block w-[53px] shrink-0 font-mackinac text-[20px] leading-[1.26] tracking-[-0.12px] text-text-body"
+        >
+          francine
         </Link>
 
         <nav className="ml-[98px] flex gap-2 min-[1200px]:ml-[235px]">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
               href={link.href}
               className="flex h-[80px] w-[105px] items-center justify-center font-helvetica text-[16px] leading-[1.3] tracking-[-0.1px] text-text-muted transition-transform duration-200 hover:-translate-y-0.5 min-[1200px]:w-[144px]"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -51,8 +55,12 @@ export default function Header() {
 
       {/* Phone */}
       <div className="flex h-[104px] items-start justify-between px-4 pt-4 min-[810px]:hidden">
-        <Link href="/" aria-label="Francine Paguio, home" onClick={() => setMenuOpen(false)}>
-          <img src="/framer/logo-phone.svg" alt="" width={46} height={37} className="h-[37px] w-[46px] object-contain" />
+        <Link
+          href="/"
+          onClick={() => setMenuOpen(false)}
+          className="font-mackinac text-[18px] leading-[1.3] tracking-[-0.36px] text-[#2a3132]"
+        >
+          francine
         </Link>
         <button
           type="button"
@@ -83,9 +91,9 @@ export default function Header() {
           <ul className="flex flex-col gap-[16px] font-inter text-[17px] text-[#33302b]">
             {navLinks.map((link) => (
               <li key={link.label}>
-                <a href={link.href} onClick={() => setMenuOpen(false)}>
+                <Link href={link.href} onClick={() => setMenuOpen(false)}>
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
             <li>
