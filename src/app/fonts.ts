@@ -30,6 +30,14 @@ export const mackinac = localFont({
   fallback: ["Georgia", "serif"],
 });
 
+export const mackinacBold = localFont({
+  src: "../fonts/mackinac-bold.woff2",
+  variable: "--font-mackinac-bold",
+  weight: "700",
+  display: "swap",
+  fallback: ["Georgia", "serif"],
+});
+
 export const feroniapi = localFont({
   src: "../fonts/feroniapi-medium-italic.woff2",
   variable: "--font-feroniapi",
@@ -47,7 +55,8 @@ export const inter = Inter({
 export const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 export const dmMono = DM_Mono({
