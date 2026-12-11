@@ -1,7 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import PageFrame from "@/components/PageFrame";
-import { AutoplayVideo } from "@/components/case-study/interactive";
+import PlaygroundGallery, { type PlaygroundItem } from "@/components/PlaygroundGallery";
 
 export const metadata: Metadata = {
   title: "Playground | Francine Paguio",
@@ -10,29 +9,23 @@ export const metadata: Metadata = {
 
 const IMG = "/framer/playground";
 
-type Item = {
-  title: string;
-  image: string;
-  alt: string;
-  video?: string;
-  /** Width on desktop, as a share of the 1028px grid. */
-  width: string;
-  fit?: "cover" | "contain";
-  rounded?: boolean;
-};
+/* Types of work for the filter, in the order they are listed. */
+const types = ["Infographics", "Illustration", "Web Design", "UX Case Study"];
 
 /* Rows as laid out on francine.design; items in a row sit on a shared
    bottom edge. */
-const rows: Item[][] = [
+const rows: PlaygroundItem[][] = [
   [
     {
       title: "Nutribullet Infographic",
+      types: ["Infographics"],
       image: `${IMG}/nutribullet.png`,
       alt: "Infographic showing how to use the Nutribullet Pro 1000 in five steps",
       width: "min-[1200px]:w-[50.2%]",
     },
     {
       title: "Constellation Google Doodle",
+      types: ["Illustration"],
       image: `${IMG}/google-doodle.png`,
       alt: "Google Doodle of constellations spelling Google over a night sky",
       width: "min-[1200px]:w-[46.2%]",
@@ -42,6 +35,7 @@ const rows: Item[][] = [
   [
     {
       title: "Ocean Vuong Book Redesign",
+      types: ["Illustration"],
       image: `${IMG}/ocean-vuong.png`,
       alt: "Redesigned cover for On Earth We’re Briefly Gorgeous by Ocean Vuong, with butterflies",
       width: "min-[1200px]:w-[37.9%]",
@@ -50,6 +44,7 @@ const rows: Item[][] = [
     },
     {
       title: "Infographic for Long-Term Water Advisories Reserves",
+      types: ["Infographics"],
       image: `${IMG}/water-advisories.png`,
       alt: "Infographic “Canada’s Broken Promise” about long-term drinking water advisories on Indigenous reserves",
       width: "min-[1200px]:w-[59.1%]",
@@ -58,6 +53,7 @@ const rows: Item[][] = [
   [
     {
       title: "Hackville (Hackathon club) 2025 Website",
+      types: ["Web Design"],
       image: `${IMG}/hackville.png`,
       video: `${IMG}/hackville.mp4`,
       alt: "Hackville 2025 hackathon website",
@@ -65,6 +61,7 @@ const rows: Item[][] = [
     },
     {
       title: "Website Redesign and Conversion Improvement",
+      types: ["Web Design"],
       image: `${IMG}/nexcreative.png`,
       video: `${IMG}/nexcreative.mp4`,
       alt: "NexCreative drone agriculture website, “Smarter Fields Start from Above”",
@@ -74,6 +71,7 @@ const rows: Item[][] = [
   [
     {
       title: "ARG (alternate reality game) experience case study",
+      types: ["UX Case Study"],
       image: `${IMG}/arg.png`,
       video: `${IMG}/arg.mp4`,
       alt: "Inhuman Resources, an ARG case study site",
@@ -81,33 +79,6 @@ const rows: Item[][] = [
     },
   ],
 ];
-
-function PlaygroundItem({ item }: { item: Item }) {
-  return (
-    <figure className={`group w-full ${item.width}`}>
-      <div className={`relative overflow-hidden ${item.rounded ? "rounded-[9px]" : ""}`}>
-        {item.video ? (
-          <div className="aspect-[495/296]">
-            <AutoplayVideo src={item.video} poster={item.image} />
-          </div>
-        ) : (
-          <img
-            src={item.image}
-            alt={item.alt}
-            className={`block w-full ${item.fit === "contain" ? "object-contain" : "object-cover"}`}
-          />
-        )}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white/90 px-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <p className="text-center font-dm-sans text-[18px] leading-[1.35] text-[#141414]">{item.title}</p>
-        </div>
-      </div>
-      {/* Touch screens have no hover, so show the title underneath instead. */}
-      <figcaption className="mt-[10px] px-5 text-center font-dm-sans text-[15px] leading-[1.35] text-[#141414] [@media(hover:hover)]:sr-only">
-        {item.title}
-      </figcaption>
-    </figure>
-  );
-}
 
 /* Playground page from francine.design (/playground). */
 export default function PlaygroundPage() {
@@ -121,20 +92,7 @@ export default function PlaygroundPage() {
           Extra projects that I had fun working on!
         </p>
 
-        <div className="mx-auto mt-[40px] flex w-full flex-col gap-[60px] min-[810px]:mt-[78px] min-[810px]:max-w-[472px] min-[810px]:gap-[70px] min-[1200px]:mt-[63px] min-[1200px]:max-w-[1088px] min-[1200px]:gap-[100px] min-[1200px]:px-[30px]">
-          {rows.map((row) => (
-            <div
-              key={row[0].title}
-              className={`flex flex-col items-center gap-[60px] min-[810px]:gap-[70px] min-[1200px]:flex-row min-[1200px]:items-end min-[1200px]:gap-0 ${
-                row.length > 1 ? "min-[1200px]:justify-between" : "min-[1200px]:justify-center"
-              }`}
-            >
-              {row.map((item) => (
-                <PlaygroundItem key={item.title} item={item} />
-              ))}
-            </div>
-          ))}
-        </div>
+        <PlaygroundGallery rows={rows} types={types} />
       </div>
     </PageFrame>
   );

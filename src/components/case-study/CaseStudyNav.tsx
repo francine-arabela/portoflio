@@ -6,7 +6,7 @@ export type CaseStudySection = { id: string; label: string };
 
 /* Hand-drawn red squiggle that underlines the section you are reading, as on
    francine.design. */
-function Squiggle({ active }: { active: boolean }) {
+export function Squiggle({ active }: { active: boolean }) {
   return (
     <svg
       aria-hidden="true"
